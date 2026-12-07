@@ -34,9 +34,7 @@
 
 ## 简介
 
-本仓库是一个使用 Notion 作为内容管理系统（CMS）的博客与文档站点模板，基于
-[react-notion-x](https://github.com/NotionX/react-notion-x)、
-[Next.js](https://nextjs.org/) 和 [Vercel](https://vercel.com) 构建。
+本仓库是一个使用 Notion 作为内容管理系统（CMS）的博客与文档站点模板，基于 [react-notion-x](https://github.com/NotionX/react-notion-x)、 [Next.js](https://nextjs.org/) 和 [Vercel](https://vercel.com) 构建。
 
 当前仓库的线上站点为 [home.real-xc.com](https://home.real-xc.com/)。
 
@@ -76,25 +74,19 @@
 
 配置过程已经尽量简化，通常只需要修改 `rootNotionPageId` 就能开始使用。
 
-建议复制[默认 Notion 页面](https://notion.so/7875426197cf461698809def95960ebf)作为起点，
-也可以直接使用任意一个公开的 Notion 页面。
+建议复制[默认 Notion 页面](https://notion.so/7875426197cf461698809def95960ebf)作为起点，也可以直接使用任意一个公开的 Notion 页面。
 
-请确保根 Notion 页面处于**公开**状态，然后复制页面链接。链接最后一段类似
-`7875426197cf461698809def95960ebf` 的字符串就是该页面的 Notion ID。
+请确保根 Notion 页面处于**公开**状态，然后复制页面链接。链接最后一段类似 `7875426197cf461698809def95960ebf` 的字符串就是该页面的 Notion ID。
 
-如果需要查找 Notion 工作区 ID（可选），可以在浏览器中打开站点任意页面，然后打开开发者工具。
-控制台中可以访问名为 `block` 的全局变量，它保存了当前页面的 Notion 数据。输入
-`block.space_id` 即可查看该页面所属的工作区 ID。
+如果需要查找 Notion 工作区 ID（可选），可以在浏览器中打开站点任意页面，然后打开开发者工具。控制台中可以访问名为 `block` 的全局变量，它保存了当前页面的 Notion 数据。输入 `block.space_id` 即可查看该页面所属的工作区 ID。
 
-建议在首页建立一个集合（Collection），用于汇总所有文章、项目或其他内容。Notion 工作区
-本身没有固定的结构限制，可以按照平时使用 Notion 的方式组织内容。
+建议在首页建立一个集合（Collection），用于汇总所有文章、项目或其他内容。Notion 工作区本身没有固定的结构限制，可以按照平时使用 Notion 的方式组织内容。
 
 ### Vercel 配置
 
 **在 Vercel 上，社交分享预览图片默认无法正常工作。** 需要确保站点不启用访问认证。
 
-请在 Vercel 项目的 `Project -> Settings -> Deployment Protection` 中关闭
-**Vercel Authentication**。
+请在 Vercel 项目的 `Project -> Settings -> Deployment Protection` 中关闭 **Vercel Authentication**。
 
 ![如何关闭 Vercel Deployment Protection](https://github.com/user-attachments/assets/a1eb5a1f-da7a-497e-b4f6-f7e851a6cd8a '关闭 Vercel Deployment Protection，否则社交图片接口会返回 401 Unauthorized')
 
@@ -102,28 +94,19 @@
 
 ## URL 路径
 
-应用在开发环境和生产环境中默认使用略有不同的 URL。不过，将任一环境中的路径粘贴到另一环境
-中通常也可以正常访问。
+应用在开发环境和生产环境中默认使用略有不同的 URL。不过，将任一环境中的路径粘贴到另一环境中通常也可以正常访问。
 
-在开发环境中，路径类似
-`/nextjs-notion-blog-d1b5dcf8b9ff425b8aef5ce6f0730202`，由页面标题转换成的 slug 和
-Notion ID 组成。这样在本地开发时始终可以看到页面 ID，便于调试。
+在开发环境中，路径类似 `/nextjs-notion-blog-d1b5dcf8b9ff425b8aef5ce6f0730202`，由页面标题转换成的 slug 和 Notion ID 组成。这样在本地开发时始终可以看到页面 ID，便于调试。
 
 在生产环境中，路径会简化为类似 `/nextjs-notion-blog` 的形式，不再包含额外的页面 ID。
 
-Notion ID 与页面标题 slug 的映射会在构建过程中自动生成。如果之后修改页面标题，建议确认
-旧链接仍然可用。目前除 Next.js 内置的
-[重定向支持](https://nextjs.org/docs/api-reference/next.config.js/redirects)外，没有自动
-检测旧链接的机制。
+Notion ID 与页面标题 slug 的映射会在构建过程中自动生成。如果之后修改页面标题，建议确认旧链接仍然可用。目前除 Next.js 内置的 [重定向支持](https://nextjs.org/docs/api-reference/next.config.js/redirects)外，没有自动检测旧链接的机制。
 
-更多细节请参考 [map-page-url.ts](./lib/map-page-url.ts) 和
-[getCanonicalPageId](https://github.com/NotionX/react-notion-x/blob/master/packages/notion-utils/src/get-canonical-page-id.ts)。
+更多细节请参考 [map-page-url.ts](./lib/map-page-url.ts) 和 [getCanonicalPageId](https://github.com/NotionX/react-notion-x/blob/master/packages/notion-utils/src/get-canonical-page-id.ts)。
 
 可以在 Notion 数据库中为页面添加 `Slug` 文本属性，单独覆盖该页面的默认 slug。
 
-当前仓库还支持父页面与子页面使用相同 slug 的层级路径。例如父页面 `/life` 的子页面
-`life` 会生成 `/life/life`，中文页面同样适用，例如 `/测试/测试`。当祖先页面存在同名
-slug 时，应用会自动生成层级路径；其他不相关的重复 canonical slug 仍可能产生路径冲突。
+当前仓库还支持父页面与子页面使用相同 slug 的层级路径。例如父页面 `/life` 的子页面 `life` 会生成 `/life/life`，中文页面同样适用，例如 `/测试/测试`。当祖先页面存在同名 slug 时，应用会自动生成层级路径；其他不相关的重复 canonical slug 仍可能产生路径冲突。
 
 也可以在 `site.config.ts` 中使用 `pageUrlOverrides`，将指定的 Notion 页面映射到自定义路径。
 
@@ -133,18 +116,13 @@ slug 时，应用会自动生成层级路径；其他不相关的重复 canonica
   <img alt="图片预览示例" src="https://user-images.githubusercontent.com/552829/160142320-35343317-aa9e-4710-bcf7-67e5cdec586d.gif" width="458">
 </p>
 
-项目使用 [next/image](https://nextjs.org/docs/api-reference/next/image) 高效提供图片，并可
-通过 [lqip-modern](https://github.com/transitive-bullshit/lqip-modern) 生成图片预览。这样可以
-获得经过优化的流畅图片体验。
+项目使用 [next/image](https://nextjs.org/docs/api-reference/next/image) 高效提供图片，并可通过 [lqip-modern](https://github.com/transitive-bullshit/lqip-modern) 生成图片预览。这样可以获得经过优化的流畅图片体验。
 
-可以在 `site.config.ts` 中通过 `isPreviewImageSupportEnabled` 开启或关闭预览图片。生成
-预览图片可能需要较长时间，因此也可以在构建时关闭该功能。
+可以在 `site.config.ts` 中通过 `isPreviewImageSupportEnabled` 开启或关闭预览图片。生成预览图片可能需要较长时间，因此也可以在构建时关闭该功能。
 
 ### Redis
 
-如果需要缓存已生成的预览图片以加快后续构建，需要先准备一个外部
-[Redis](https://redis.io) 数据存储。在 `site.config.ts` 中将 `isRedisEnabled` 设为
-`true`，然后设置 `REDIS_HOST` 和 `REDIS_PASSWORD` 环境变量，使其指向 Redis 实例。
+如果需要缓存已生成的预览图片以加快后续构建，需要先准备一个外部 [Redis](https://redis.io) 数据存储。在 `site.config.ts` 中将 `isRedisEnabled` 设为 `true`，然后设置 `REDIS_HOST` 和 `REDIS_PASSWORD` 环境变量，使其指向 Redis 实例。
 
 本地可以通过 `.env` 文件进行配置：
 
@@ -153,16 +131,13 @@ REDIS_HOST='TODO'
 REDIS_PASSWORD='TODO'
 ```
 
-如果不确定选择哪个 Redis 服务商，可以使用 [Redis Labs](https://redis.com)，它提供免费
-套餐。
+如果不确定选择哪个 Redis 服务商，可以使用 [Redis Labs](https://redis.com)，它提供免费套餐。
 
 图片预览和 Redis 缓存都是可选功能。如果不需要，可以直接在站点配置中关闭。
 
 ## 样式
 
-用于定制 Notion 内容的所有 CSS 样式都位于 [styles/notion.css](./styles/notion.css)。
-这些样式主要覆盖 react-notion-x 导出的全局 CSS 类，参见其
-[styles.css](https://github.com/NotionX/react-notion-x/blob/master/packages/react-notion-x/src/styles.css)。
+用于定制 Notion 内容的所有 CSS 样式都位于 [styles/notion.css](./styles/notion.css)。这些样式主要覆盖 react-notion-x 导出的全局 CSS 类，参见其 [styles.css](https://github.com/NotionX/react-notion-x/blob/master/packages/react-notion-x/src/styles.css)。
 
 每个 Notion 块都有唯一的类名，因此可以针对单个块设置样式：
 
@@ -188,16 +163,11 @@ REDIS_PASSWORD='TODO'
   <img alt="社交分享图片示例" src="https://user-images.githubusercontent.com/552829/162001133-34d4cf24-123a-4569-a540-f683b22830d1.jpeg" width="600">
 </p>
 
-所有 Open Graph 和社交平台 meta 标签都会根据 Notion 内容自动生成，让页面在社交平台分享时
-保持专业、统一的展示效果。
+所有 Open Graph 和社交平台 meta 标签都会根据 Notion 内容自动生成，让页面在社交平台分享时保持专业、统一的展示效果。
 
-社交分享图片通过
-[Vercel OG Image Generation](https://vercel.com/docs/concepts/functions/edge-functions/og-image-generation)
-自动生成。可以修改 [route.tsx](./app/api/social-image/route.tsx) 中的 React 模板来定制
-图片样式。
+社交分享图片通过 [Vercel OG Image Generation](https://vercel.com/docs/concepts/functions/edge-functions/og-image-generation) 自动生成。可以修改 [route.tsx](./app/api/social-image/route.tsx) 中的 React 模板来定制图片样式。
 
-可以在[这里](https://transitivebullsh.it/api/social-image?id=dfc7f709-ae3e-42c6-9292-f6543d5586f0)
-查看线上示例。
+可以在[这里](https://transitivebullsh.it/api/social-image?id=dfc7f709-ae3e-42c6-9292-f6543d5586f0) 查看线上示例。
 
 ## 自动生成目录
 
@@ -205,14 +175,11 @@ REDIS_PASSWORD='TODO'
   <img alt="平滑滚动的目录" src="https://www.notion.so/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2Fcb2df62d-9028-440b-964b-117711450921%2Ftoc2.gif?table=block&id=d7e9951b-289c-4ff2-8b82-b0a61fe260b1&cache=v2" width="240">
 </p>
 
-默认情况下，每篇文章都会在桌面端以 `aside` 的形式显示目录。目录使用 **scrollspy** 逻辑，
-会根据用户的滚动位置自动高亮当前章节，方便快速跳转。
+默认情况下，每篇文章都会在桌面端以 `aside` 的形式显示目录。目录使用 **scrollspy** 逻辑，会根据用户的滚动位置自动高亮当前章节，方便快速跳转。
 
-如果页面的标题数量少于 `minTableOfContentsItems`（默认值为 3），目录会自动隐藏。首页和
-较小的浏览器窗口也不会显示目录。
+如果页面的标题数量少于 `minTableOfContentsItems`（默认值为 3），目录会自动隐藏。首页和较小的浏览器窗口也不会显示目录。
 
-该目录复用了 Notion 内置目录块所使用的逻辑，底层实现参见
-[getPageTableOfContents](https://github.com/NotionX/react-notion-x/blob/master/packages/notion-utils/src/get-page-table-of-contents.ts)。
+该目录复用了 Notion 内置目录块所使用的逻辑，底层实现参见 [getPageTableOfContents](https://github.com/NotionX/react-notion-x/blob/master/packages/notion-utils/src/get-page-table-of-contents.ts)。
 
 ## 响应式布局
 
@@ -240,13 +207,9 @@ REDIS_PASSWORD='TODO'
 
 ## 环境变量
 
-如果使用 Redis、访问统计或其他需要环境变量的功能，需要将变量
-[添加到 Vercel 项目](https://vercel.com/docs/concepts/projects/environment-variables)。
+如果使用 Redis、访问统计或其他需要环境变量的功能，需要将变量 [添加到 Vercel 项目](https://vercel.com/docs/concepts/projects/environment-variables)。
 
-如果希望通过 GitHub Actions 测试 Redis 构建，需要修改
-[默认构建工作流](./.github/workflows/build.yml)，添加 `REDIS_HOST` 和
-`REDIS_PASSWORD`。同时需要将这些变量添加到 GitHub 仓库的
-[Secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets) 中。
+如果希望通过 GitHub Actions 测试 Redis 构建，需要修改 [默认构建工作流](./.github/workflows/build.yml)，添加 `REDIS_HOST` 和 `REDIS_PASSWORD`。同时需要将这些变量添加到 GitHub 仓库的 [Secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets) 中。
 
 ## 参与贡献
 
@@ -256,6 +219,4 @@ REDIS_PASSWORD='TODO'
 
 MIT © [Travis Fischer](https://transitivebullsh.it)
 
-如果这个项目对你有帮助，欢迎在 <a href="https://x.com/transitive_bs">X（Twitter）上关注作者
-<img src="https://storage.googleapis.com/saasify-assets/twitter-logo.svg" alt="Twitter" height="24px" align="center"></a>，
-支持他的开源工作。
+如果这个项目对你有帮助，欢迎在 <a href="https://x.com/transitive_bs">X（Twitter）上关注作者 <img src="https://storage.googleapis.com/saasify-assets/twitter-logo.svg" alt="Twitter" height="24px" align="center"></a>，支持他的开源工作。
