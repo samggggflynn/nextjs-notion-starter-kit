@@ -3,19 +3,29 @@
   "short_name": "Starter Kit",
   "icons": [
     {
-      "src": "/favicon.png",
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/favicon.png?v=20261207",
       "type": "image/png",
       "sizes": "32x32"
     },
     {
-      "src": "/favicon-128x128.png",
+      "src": "/favicon-128x128.png?v=20261207",
       "type": "image/png",
       "sizes": "128x128"
     },
     {
-      "src": "/favicon-192x192.png",
+      "src": "/favicon-192x192.png?v=20261207",
       "type": "image/png",
       "sizes": "192x192"
+    },
+    {
+      "src": "/favicon-512x512.png?v=20261207",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ],
   "theme_color": "#000000",

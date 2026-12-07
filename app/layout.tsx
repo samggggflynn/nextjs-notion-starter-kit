@@ -22,16 +22,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(config.host),
   title: config.name,
   description: config.description,
-  manifest: '/manifest.json',
+  manifest: '/manifest.json?v=20261207',
   icons: {
-    shortcut: '/favicon.ico',
+    shortcut: '/favicon.ico?v=20261207',
     icon: [
       {
-        url: '/favicon.png',
+        url: '/favicon.svg?v=20261207',
+        type: 'image/svg+xml'
+      },
+      {
+        url: '/favicon-192x192.png?v=20261207',
         type: 'image/png',
-        sizes: '32x32'
+        sizes: '192x192'
+      },
+      {
+        url: '/favicon.ico?v=20261207',
+        sizes: 'any'
       }
-    ]
+    ],
+    apple: '/apple-touch-icon.png?v=20261207'
   },
   appleWebApp: {
     capable: true,
